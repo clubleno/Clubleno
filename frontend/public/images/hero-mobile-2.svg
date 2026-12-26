@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" width="800" height="960">
+  <rect width="800" height="960" fill="#141418"/>
+  <circle cx="400" cy="340" r="260" fill="#E60000" opacity="0.2"/>
+  <g transform="translate(110, 80)">
+    <path d="M210 38 C240 0, 340 0, 370 38 L465 95 L530 270 L455 305 L418 195 L418 485 L162 485 L162 195 L125 305 L50 270 L115 95 Z" fill="#1F1F23" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="290" y="245" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="34" fill="#FFFFFF" letter-spacing="3">WINTER DROP</text>
+    <text x="290" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#E60000" letter-spacing="4">400 GSM HOODIES</text>
+  </g>
+</svg>

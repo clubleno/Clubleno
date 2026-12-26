@@ -1,0 +1,23 @@
+{
+  "name": "club-leno-backend",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Club Leno Commerce & CMS Backend — Firebase Firestore + Google Drive Media Storage + JWT RBAC + Razorpay + Shiprocket",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "firebase-admin": "^12.7.0",
+    "googleapis": "^144.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "razorpay": "^2.9.4"
+  }
+}

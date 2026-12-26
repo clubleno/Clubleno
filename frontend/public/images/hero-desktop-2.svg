@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" width="1600" height="720">
+  <defs>
+    <linearGradient id="h2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141418"/>
+      <stop offset="60%" stop-color="#27272A"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="720" fill="url(#h2)"/>
+  <circle cx="1220" cy="360" r="320" fill="#E60000" opacity="0.22"/>
+  <g transform="translate(960, 100)">
+    <path d="M210 38 C240 0, 340 0, 370 38 L465 95 L530 270 L455 305 L418 195 L418 485 L162 485 L162 195 L125 305 L50 270 L115 95 Z" fill="#18181B" stroke="#FFFFFF" stroke-width="3" opacity="0.95"/>
+    <text x="290" y="245" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="34" fill="#FFFFFF" letter-spacing="3">WINTER DROP</text>
+    <text x="290" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#E60000" letter-spacing="5">400 GSM FLEECE</text>
+  </g>
+</svg>

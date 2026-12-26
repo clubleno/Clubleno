@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4F4F5"/>
+      <stop offset="100%" stop-color="#D4D4D8"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#spot)"/>
+  <ellipse cx="400" cy="670" rx="185" ry="22" fill="#000000" opacity="0.14"/>
+  
+        <g transform="translate(110, 110)">
+          <path d="M210 38 C240 0, 340 0, 370 38 L465 95 L530 270 L455 305 L418 195 L418 485 L162 485 L162 195 L125 305 L50 270 L115 95 Z" fill="#1F2024" stroke="#3F3F46" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M225 42 C255 110, 325 110, 355 42" fill="none" stroke="#3F3F46" stroke-width="5"/>
+          <line x1="272" y1="95" x2="272" y2="168" stroke="#E60000" stroke-width="4" stroke-linecap="round"/>
+          <line x1="308" y1="95" x2="308" y2="168" stroke="#E60000" stroke-width="4" stroke-linecap="round"/>
+          <path d="M212 345 L368 345 L388 435 L192 435 Z" fill="#3F3F46" opacity="0.18"/>
+          <rect x="162" y="455" width="256" height="30" fill="#3F3F46" opacity="0.22"/>
+          <text x="290" y="232" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="34" fill="#E60000" letter-spacing="3">CLUB LENO</text>
+          <text x="290" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" font-size="13" fill="#E5E7EB" letter-spacing="4">400 GSM FLEECE</text>
+        </g>
+  <text x="40" y="762" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#71717A" letter-spacing="3">CLUB LENO STUDIO</text>
+</svg>
