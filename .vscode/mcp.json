@@ -1,0 +1,21 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "render-api-key",
+      "description": "Render API key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "render": {
+      "type": "http",
+      "url": "https://mcp.render.com/mcp",
+      "requestInit": {
+        "headers": {
+          "Authorization": "Bearer ${input:render-api-key}"
+        }
+      }
+    }
+  }
+}
