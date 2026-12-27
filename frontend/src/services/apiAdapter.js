@@ -6,7 +6,7 @@
 
 const STORAGE_KEY = 'club_leno_store_v1';
 const AUTH_KEY = 'club_leno_auth_v1';
-export const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api';
+export const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://clubleno-backend.onrender.com/api';
 
 export function getStoredAuth() {
   try {

@@ -50,17 +50,17 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-16 sm:h-20 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-40 bg-white border-b border-neutral-200 shadow-sm">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="h-14 sm:h-20 flex items-center justify-between gap-2">
           {/* Left: Mobile Menu + Brand Logo */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 -ml-2 rounded-lg text-neutral-700 hover:bg-neutral-100"
+              className="lg:hidden p-1.5 -ml-1 rounded-lg text-neutral-700 hover:bg-neutral-100 shrink-0"
               aria-label="Open menu"
             >
-              <Menu className="w-6 h-6" />
+              <Menu className="w-5 h-5" />
             </button>
             <a
               href="#top"
@@ -68,12 +68,12 @@ export default function Navbar() {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex items-center shrink-0"
+              className="flex items-center min-w-0"
             >
               <img
                 src="/logos/logo-red.png"
                 alt="CLUB LENO — The Customized Tees Shop"
-                className="h-8 sm:h-10 w-auto object-contain"
+                className="h-6 max-w-[135px] sm:h-9 sm:max-w-none w-auto object-contain"
               />
             </a>
           </div>
@@ -98,9 +98,9 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right: Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
-            {/* Multi-Currency Selector */}
+          {/* Right: Compact Mobile Actions */}
+          <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
+            {/* Multi-Currency Selector (Desktop/Tablet) */}
             <div className="hidden sm:flex items-center gap-1 bg-neutral-100 rounded-lg px-2 py-1.5 text-xs font-semibold text-neutral-700">
               <Globe className="w-3.5 h-3.5 text-neutral-500" />
               <select
@@ -120,13 +120,15 @@ export default function Navbar() {
             {/* Search Toggle */}
             <button
               onClick={() => setSearchOpen((v) => !v)}
-              className="p-2 rounded-lg text-neutral-700 hover:bg-neutral-100 transition"
+              className={`p-2 rounded-lg transition ${
+                searchOpen ? 'bg-red-50 text-leno-red' : 'text-neutral-700 hover:bg-neutral-100'
+              }`}
               aria-label="Search products"
             >
-              <Search className="w-5 h-5" />
+              {searchOpen ? <X className="w-5 h-5" /> : <Search className="w-5 h-5" />}
             </button>
 
-            {/* Wishlist Indicator */}
+            {/* Wishlist (Tablet/Desktop) */}
             <button
               onClick={() => handleNavClick('All')}
               className="relative hidden sm:inline-flex p-2 rounded-lg text-neutral-700 hover:bg-neutral-100 transition"
@@ -139,11 +141,12 @@ export default function Navbar() {
                 </span>
               )}
             </button>
+
+            {/* Customer Account */}
             <button
               onClick={() => setAccountOpen(true)}
               className="relative p-2 rounded-lg text-neutral-700 hover:bg-neutral-100 transition"
               aria-label="Customer account"
-              title={customerAuth ? `Signed in as ${customerAuth.customer.name}` : 'Sign In / Orders'}
             >
               <User className="w-5 h-5" />
               {customerAuth && (
@@ -151,7 +154,7 @@ export default function Navbar() {
               )}
             </button>
 
-            {/* Cart Button */}
+            {/* Cart */}
             <button
               onClick={() => setCartOpen(true)}
               className="relative p-2 rounded-lg text-neutral-900 hover:bg-neutral-100 transition"
@@ -165,25 +168,24 @@ export default function Navbar() {
               )}
             </button>
 
-            {/* Switch to Zero-Code Admin Dashboard */}
+            {/* Admin CMS (hidden on narrow mobile; accessible inside mobile menu drawer) */}
             <button
               onClick={() => setViewMode('admin')}
-              className="inline-flex items-center gap-1.5 bg-leno-black hover:bg-neutral-800 text-white text-xs font-semibold px-3 py-2 rounded-lg transition shadow-sm"
+              className="hidden sm:inline-flex items-center gap-1.5 bg-leno-black hover:bg-neutral-800 text-white text-xs font-semibold px-3 py-2 rounded-lg transition shadow-sm"
             >
               <LayoutDashboard className="w-3.5 h-3.5 text-leno-red" />
-              <span className="hidden md:inline">Admin CMS</span>
-              <span className="md:hidden">CMS</span>
+              <span>Admin CMS</span>
             </button>
           </div>
         </div>
 
-        {/* Expandable Search Bar */}
+        {/* Responsive Expandable Search Bar */}
         {searchOpen && (
-          <div className="pb-4 pt-1 border-t border-neutral-100">
-            <div className="relative max-w-xl mx-auto">
-              <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="pb-3 pt-2 border-t border-neutral-100">
+            <div className="relative w-full max-w-xl mx-auto">
+              <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
-                type="text"
+                type="search"
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => {
@@ -191,13 +193,15 @@ export default function Navbar() {
                   const el = document.getElementById('catalog');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                placeholder="Search oversized tees, 400 GSM hoodies, custom prints, SKU..."
-                className="w-full pl-10 pr-10 py-2.5 text-sm bg-neutral-100 rounded-xl focus:bg-white focus:ring-2 focus:ring-leno-red/30 focus:outline-none border border-transparent focus:border-leno-red"
+                placeholder="Search tees, hoodies, custom prints..."
+                className="w-full pl-10 pr-10 py-2.5 text-base sm:text-sm bg-neutral-100 rounded-xl focus:bg-white focus:ring-2 focus:ring-leno-red/30 focus:outline-none border border-transparent focus:border-leno-red"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-neutral-400 hover:text-neutral-700"
+                  aria-label="Clear search"
                 >
                   <X className="w-4 h-4" />
                 </button>

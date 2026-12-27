@@ -43,8 +43,21 @@ const NAV_TABS = [
 export default function AdminDashboard() {
   const { store, setViewMode, adminRole, setAdminRole, showToast } = useStore();
   const [backendOnline, setBackendOnline] = useState(false);
+  const [checkingApi, setCheckingApi] = useState(true);
   const [auth, setAuth] = useState(() => getStoredAuth());
   const [localBypass, setLocalBypass] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    checkBackendHealth().then((ok) => {
+      if (!active) return;
+      setBackendOnline(ok);
+      setCheckingApi(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     checkBackendHealth().then((ok) => {
@@ -70,6 +83,16 @@ export default function AdminDashboard() {
       setActiveTab(roleInfo.permissions[0]);
     }
   }, [adminRole, activeTab, roleInfo.permissions]);
+
+  if (checkingApi) {
+    return (
+      <div className="min-h-screen bg-leno-black text-white flex items-center justify-center p-6">
+        <p className="text-sm font-semibold animate-pulse">
+          Connecting to Club Leno API...
+        </p>
+      </div>
+    );
+  }
 
   // Require JWT sign-in when backend is live and user hasn't signed in or bypassed
   if (backendOnline && !auth && !localBypass) {
