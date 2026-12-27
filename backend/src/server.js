@@ -12,10 +12,27 @@ import customerAuthRoutes from './routes/customerAuth.js';
 const app = express();
 const PORT = process.env.PORT || 4000;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const allowedOrigins = new Set([
+  'https://clubleno.com',
+  'https://www.clubleno.com',
+  'https://clubleno.onrender.com',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  ...(process.env.FRONTEND_URL || '')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+]);
 
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || 'https://clubleno.com/',
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.has(origin)) {
+        callback(null, true);
+      } else {
+        callback(null, false);
+      }
+    },
     credentials: true,
   })
 );
