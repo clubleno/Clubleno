@@ -8,6 +8,6 @@ export default defineConfig({
     open: true,
   },
   preview: {
-    allowedHosts: ['clubleno.onrender.com'],
+    allowedHosts: ['clubleno.onrender.com', 'clubleno.com', 'www.clubleno.com'],
   },
 });
